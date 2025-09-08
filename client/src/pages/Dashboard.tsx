@@ -1,55 +1,40 @@
-import { useEffect } from "react";
-import { useAuth } from "@/hooks/useAuth";
-import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
+import { useStaticAuth } from "@/hooks/useStaticAuth";
 import Sidebar from "@/components/Sidebar";
 import TopAppBar from "@/components/TopAppBar";
 import StatsCards from "@/components/StatsCards";
 import ChartsSection from "@/components/ChartsSection";
 import DataTable from "@/components/DataTable";
 import ChatBot from "@/components/ChatBot";
+import { cn } from "@/lib/utils";
 
 export default function Dashboard() {
-  const { toast } = useToast();
-  const { isAuthenticated, isLoading } = useAuth();
-
-  // Redirect to login if not authenticated
-  useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [isAuthenticated, isLoading, toast]);
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading dashboard...</p>
-        </div>
-      </div>
-    );
-  }
+  const { isAuthenticated } = useStaticAuth();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   if (!isAuthenticated) {
-    return null; // Will redirect via useEffect
+    return null; // Protected by router
   }
 
   return (
     <div className="min-h-screen bg-background">
-      <Sidebar />
+      <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
       
-      <main className="ml-64 min-h-screen">
-        <TopAppBar />
+      <main className={cn(
+        "min-h-screen transition-all duration-300",
+        // Desktop responsive margin
+        "md:ml-64 lg:ml-64",
+        // Adjust margin based on sidebar state on desktop
+        !sidebarOpen && "md:ml-16 lg:ml-16",
+        // Mobile - no margin when sidebar is closed
+        "ml-0"
+      )}>
+        <TopAppBar 
+          sidebarOpen={sidebarOpen} 
+          setSidebarOpen={setSidebarOpen} 
+        />
         
-        <div className="p-6 space-y-6 fade-in">
+        <div className="p-4 sm:p-6 space-y-6 fade-in">
           <StatsCards />
           <ChartsSection />
           <DataTable />
