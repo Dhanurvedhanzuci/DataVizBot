@@ -47,20 +47,20 @@ export default function StatsCards() {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {[...Array(4)].map((_, i) => (
           <Card key={i} className="animate-pulse">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <div className="h-4 bg-muted rounded w-20"></div>
-                  <div className="h-8 bg-muted rounded w-16"></div>
+                <div className="space-y-2 flex-1">
+                  <div className="h-3 sm:h-4 bg-muted rounded w-16 sm:w-20"></div>
+                  <div className="h-6 sm:h-8 bg-muted rounded w-12 sm:w-16"></div>
                 </div>
-                <div className="w-12 h-12 bg-muted rounded-full"></div>
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-muted rounded-full flex-shrink-0"></div>
               </div>
-              <div className="mt-4 flex items-center space-x-2">
-                <div className="h-4 bg-muted rounded w-12"></div>
-                <div className="h-4 bg-muted rounded w-24"></div>
+              <div className="mt-3 sm:mt-4 flex items-center space-x-2">
+                <div className="h-3 sm:h-4 bg-muted rounded w-8 sm:w-12"></div>
+                <div className="h-3 sm:h-4 bg-muted rounded w-16 sm:w-24"></div>
               </div>
             </CardContent>
           </Card>
@@ -70,24 +70,26 @@ export default function StatsCards() {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
       {statsConfig.map((stat) => (
-        <Card key={stat.key} className="material-elevation-1 ripple-effect cursor-pointer hover:shadow-md transition-all">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-muted-foreground text-sm font-medium">{stat.title}</p>
-                <p className="text-2xl font-bold text-foreground" data-testid={`stat-${stat.key}`}>
+        <Card key={stat.key} className="material-elevation-1 ripple-effect cursor-pointer hover:shadow-md transition-all overflow-hidden">
+          <CardContent className="p-4 sm:p-6">
+            <div className="flex items-start justify-between">
+              <div className="flex-1 min-w-0">
+                <p className="text-muted-foreground text-xs sm:text-sm font-medium truncate">
+                  {stat.title}
+                </p>
+                <p className="text-xl sm:text-2xl font-bold text-foreground mt-1" data-testid={`stat-${stat.key}`}>
                   {stats?.[stat.key] ?? 0}
                 </p>
               </div>
-              <div className={`w-12 h-12 bg-${stat.color}/10 rounded-full flex items-center justify-center`}>
-                <span className={`material-icons text-${stat.color}`}>{stat.icon}</span>
+              <div className={`w-10 h-10 sm:w-12 sm:h-12 bg-${stat.color}/10 rounded-full flex items-center justify-center flex-shrink-0 ml-3`}>
+                <span className={`material-icons text-${stat.color} text-lg sm:text-xl`}>{stat.icon}</span>
               </div>
             </div>
-            <div className="mt-4 flex items-center">
-              <span className="text-accent text-sm font-medium">{stat.change}</span>
-              <span className="text-muted-foreground text-sm ml-2">from last month</span>
+            <div className="mt-3 sm:mt-4 flex items-center">
+              <span className="text-accent text-xs sm:text-sm font-medium">{stat.change}</span>
+              <span className="text-muted-foreground text-xs sm:text-sm ml-2 truncate">from last month</span>
             </div>
           </CardContent>
         </Card>
