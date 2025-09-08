@@ -1,10 +1,22 @@
 import { useTheme } from "@/components/ThemeProvider";
-import { useAuth } from "@/hooks/useAuth";
+import { useStaticAuth } from "@/hooks/useStaticAuth";
 import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 
-export default function TopAppBar() {
+interface TopAppBarProps {
+  sidebarOpen: boolean;
+  setSidebarOpen: (open: boolean) => void;
+}
+
+export default function TopAppBar({ sidebarOpen, setSidebarOpen }: TopAppBarProps) {
   const { theme, toggleTheme } = useTheme();
-  const { user } = useAuth();
+  const { user, logout } = useStaticAuth();
+  const [, setLocation] = useLocation();
+
+  const handleLogout = () => {
+    logout();
+    setLocation("/login");
+  };
 
   const getInitials = (firstName?: string, lastName?: string) => {
     if (!firstName && !lastName) return "??";
@@ -19,13 +31,21 @@ export default function TopAppBar() {
   };
 
   return (
-    <header className="bg-card border-b border-border px-6 py-4 sticky top-0 z-40">
+    <header className="bg-card border-b border-border px-4 sm:px-6 py-4 sticky top-0 z-40">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <button className="md:hidden" data-testid="button-menu-toggle">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            className="md:hidden"
+            data-testid="button-menu-toggle"
+          >
             <span className="material-icons">menu</span>
-          </button>
-          <h1 className="text-xl font-bold text-foreground">Analytics Dashboard</h1>
+          </Button>
+          <h1 className="text-lg sm:text-xl font-bold text-foreground truncate">
+            Analytics Dashboard
+          </h1>
         </div>
         
         <div className="flex items-center space-x-4">
@@ -53,7 +73,7 @@ export default function TopAppBar() {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => window.location.href = "/api/logout"}
+              onClick={handleLogout}
               className="text-muted-foreground hover:text-foreground"
               data-testid="button-logout"
             >
