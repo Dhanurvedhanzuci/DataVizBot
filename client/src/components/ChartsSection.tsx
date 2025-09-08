@@ -117,34 +117,67 @@ export default function ChartsSection() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <Card className="material-elevation-1">
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-lg font-semibold">Speaker Activity Analysis</CardTitle>
-          <Button variant="ghost" size="icon" data-testid="button-speaker-chart-menu">
-            <span className="material-icons text-muted-foreground">more_vert</span>
-          </Button>
-        </CardHeader>
-        <CardContent>
-          <div className="h-[300px] w-full">
-            <canvas ref={speakerChartRef} data-testid="chart-speaker-activity"></canvas>
-          </div>
-        </CardContent>
-      </Card>
-      
-      <Card className="material-elevation-1">
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-lg font-semibold">Upload Trends</CardTitle>
-          <Button variant="ghost" size="icon" data-testid="button-trends-chart-menu">
-            <span className="material-icons text-muted-foreground">more_vert</span>
-          </Button>
-        </CardHeader>
-        <CardContent>
-          <div className="h-[300px] w-full">
-            <canvas ref={trendsChartRef} data-testid="chart-upload-trends"></canvas>
-          </div>
-        </CardContent>
-      </Card>
+    <div className="space-y-6">
+      {/* Mobile: Stack charts vertically, Desktop: Side by side */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
+        <Card className="material-elevation-1 overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 px-4 sm:px-6">
+            <CardTitle className="text-base sm:text-lg font-semibold truncate">
+              Speaker Activity Analysis
+            </CardTitle>
+            <Button variant="ghost" size="icon" className="flex-shrink-0" data-testid="button-speaker-chart-menu">
+              <span className="material-icons text-muted-foreground">more_vert</span>
+            </Button>
+          </CardHeader>
+          <CardContent className="px-4 sm:px-6 pb-4 sm:pb-6">
+            <div className="h-[250px] sm:h-[300px] w-full">
+              <canvas ref={speakerChartRef} data-testid="chart-speaker-activity"></canvas>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card className="material-elevation-1 overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 px-4 sm:px-6">
+            <CardTitle className="text-base sm:text-lg font-semibold truncate">
+              Upload Trends
+            </CardTitle>
+            <Button variant="ghost" size="icon" className="flex-shrink-0" data-testid="button-trends-chart-menu">
+              <span className="material-icons text-muted-foreground">more_vert</span>
+            </Button>
+          </CardHeader>
+          <CardContent className="px-4 sm:px-6 pb-4 sm:pb-6">
+            <div className="h-[250px] sm:h-[300px] w-full">
+              <canvas ref={trendsChartRef} data-testid="chart-upload-trends"></canvas>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Additional metrics row for mobile */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        {[
+          { label: "Active Speakers", value: "3", icon: "record_voice_over", color: "primary" },
+          { label: "Avg Speaking Time", value: "2.4m", icon: "schedule", color: "secondary" },
+          { label: "Call Duration", value: "8.2m", icon: "timer", color: "accent" },
+          { label: "Silence %", value: "12%", icon: "pause", color: "orange" }
+        ].map((metric, index) => (
+          <Card key={index} className="material-elevation-1">
+            <CardContent className="p-3 sm:p-4 text-center">
+              <div className={`w-8 h-8 sm:w-10 sm:h-10 bg-${metric.color}/10 rounded-full flex items-center justify-center mx-auto mb-2`}>
+                <span className={`material-icons text-${metric.color} text-sm sm:text-base`}>
+                  {metric.icon}
+                </span>
+              </div>
+              <p className="text-lg sm:text-xl font-bold text-foreground">
+                {metric.value}
+              </p>
+              <p className="text-xs text-muted-foreground truncate">
+                {metric.label}
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }
